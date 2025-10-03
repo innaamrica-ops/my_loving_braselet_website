@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Loving Bracelets — Shop</title>
+  <style>
+    :root{
+      --accent:#0b74ff;
+      --muted:#6b7280;
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --radius:12px;
+      --shadow: 0 8px 28px rgba(18,24,36,0.06);
+    }
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial;background:var(--bg);margin:0;color:#111}
+    .wrap{max-width:1200px;margin:18px auto;padding:0 16px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+    .brand{display:flex;flex-direction:column}
+    .brand .logo{font-weight:800;font-size:22px}
+    .brand .sub{font-size:13px;color:var(--muted);margin-top:6px}
+    nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .nav-btn{padding:8px 12px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-weight:700}
+    .nav-btn.active{color:var(--accent);background:rgba(11,116,255,0.08)}
+    .icon{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--card);box-shadow:var(--shadow);border:1px solid #eee;cursor:pointer}
+    /* Hero */
+    .hero{background:var(--card);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow);display:flex;gap:12px}
+    .hero-left{flex:1;min-height:380px;position:relative;overflow:hidden}
+    .hero-track{display:flex;height:100%;transition:transform .45s ease}
+    .hero-slide{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#eef5ff}
+    .hero-slide img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero-right{min-width:320px;padding:20px}
+    .hero-right h1{margin:0 0 8px;font-size:28px}
+    .hero-right p{margin:0;color:var(--muted)}
+    .hero-controls{display:flex;gap:8px;margin-top:12px}
+    /* Featured horizontal slider */
+    .section{margin-bottom:14px}
+    .label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .h-slider{overflow:hidden}
+    .h-track{display:flex;gap:12px;transition:transform .35s ease}
+    .slide-card{min-width:260px;flex:0 0 260px;border-radius:10px;overflow:hidden;border:1px solid #eee;background:#fff;box-shadow:var(--shadow)}
+    .slide-card img{width:100%;height:180px;object-fit:cover}
+    .slide-card .meta{padding:10px}
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+    .product{background:#fff;border-radius:10px;border:1px solid #eee;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+    .product-media{position:relative}
+    .product-main{width:100%;height:200px;object-fit:cover;display:block}
+    .thumbs{display:flex;gap:6px;padding:8px}
+    .thumbs img{width:46px;height:46px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent}
+    .thumbs img.active{border-color:var(--accent)}
+    .product-meta{padding:10px;flex:1;display:flex;flex-direction:column}
+    .tag{display:inline-block;padding:6px 8px;border-radius:999px;font-weight:700;background:#f1f7ff;color:var(--accent);font-size:12px;margin-bottom:8px}
+    .product-meta h3{margin:0 0 6px;font-size:16px}
+    .desc{font-size:13px;color:var(--muted);margin-bottom:8px}
+    .price{font-weight:800;margin-top:auto}
+    .p-actions{display:flex;gap:8px;margin-top:10px}
+    .btn{padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer;font-weight:700}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(11,116,255,0.12)}
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin:20px 0;text-align:center;color:var(--muted)}
+    /* overlays */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.36);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
+    .overlay.show{display:flex}
+    .modal{width:100%;max-width:980px;background:#fff;border-radius:12px;padding:14px;box-shadow:0 20px 60px rgba(2,6,23,0.25)}
+    input,textarea,select{width:100%;padding:8px;border:1px solid #e6e6e6;border-radius:8px;margin-top:6px}
+    @media (max-width:900px){
+      .hero{flex-direction:column}
+      .hero-right{min-width:auto}
+      .slide-card{min-width:220px;flex:0 0 220px}
+      .product-main{height:160px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">My Loving Bracelets</div>
+        <div class="sub">handmade · premium · affordable</div>
+      </div>
+
+      <nav>
+        <button class="nav-btn active" data-filter="all">All</button>
+        <button class="nav-btn" data-filter="new">New Arrival</button>
+        <button class="nav-btn" data-filter="best">Best Seller</button>
+        <div class="icon" id="openWishlist">Wishlist <span id="wishCount" style="margin-left:8px;background:var(--accent);color:#fff;padding:4px 8px;border-radius:999px;font-weight:800;font-size:12px">0</span></div>
+        <div class="icon" id="openCart">Cart <span id="cartCount" style="margin-left:8px;background:#ff6b6b;color:#fff;padding:4px 8px;border-radius:999px;font-weight:800;font-size:12px">0</span></div>
+        <div class="icon" id="phoneBtn">Phone <span id="phoneText" style="opacity:0.85;margin-left:8px">Set number</span></div>
+        <div class="icon" id="openAdmin">Admin</div>
+      </nav>
+    </header>
+
+    <!-- HERO with slider -->
+    <section class="hero">
+      <div class="hero-left" id="heroLeft">
+        <div class="hero-track" id="heroTrack" aria-hidden="false">
+          <!-- slides injected here -->
+        </div>
+      </div>
+      <div class="hero-right">
+        <h1>My Loving Bracelets</h1>
+        <p class="small">Handpicked bracelets for every moment. Explore fresh arrivals and top sellers below.</p>
+        <div class="hero-controls">
+          <button class="btn" id="heroPrev">Prev</button>
+          <button class="btn ghost" id="heroNext">Next</button>
+          <button class="btn ghost" id="shopNow">Shop Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured slider -->
+    <section class="section card">
+      <div class="label-row">
+        <strong>Featured Bracelets</strong>
+        <div>
+          <button class="btn ghost" id="featPrev">◀</button>
+          <button class="btn ghost" id="featNext">▶</button>
+        </div>
+      </div>
+      <div class="h-slider">
+        <div class="h-track" id="featTrack">
+          <!-- featured slides injected -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Products grid -->
+    <section class="section card">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <strong>All Products</strong>
+        <div class="small">Showing <span id="showCount">0</span> items</div>
+      </div>
+      <div id="productsGrid" class="grid" style="margin-top:12px"></div>
+      <div id="noProducts" class="small" style="margin-top:12px;display:none">No products yet. Add via Admin.</div>
+    </section>
+
+    <footer>
+      © My Loving Bracelets — Manage with Admin. Data stored locally unless you set server endpoint.
+    </footer>
+  </div>
+
+  <!-- Overlays: Cart / Wishlist / Admin -->
+  <div class="overlay" id="cartOverlay"><div class="modal">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <strong>Cart</strong>
+      <div>
+        <button class="btn ghost" id="clearCart">Clear</button>
+        <button class="btn" id="checkoutBtn">Checkout</button>
+        <button class="btn ghost" id="closeCart">Close</button>
+      </div>
+    </div>
+    <div id="cartItems" style="margin-top:12px"></div>
+    <div id="cartTotal" style="margin-top:12px;font-weight:800"></div>
+  </div></div>
+
+  <div class="overlay" id="wishOverlay"><div class="modal">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <strong>Wishlist</strong>
+      <div>
+        <button class="btn ghost" id="clearWish">Clear</button>
+        <button class="btn ghost" id="closeWish">Close</button>
+      </div>
+    </div>
+    <div id="wishItems" style="margin-top:12px"></div>
+  </div></div>
+
+  <div class="overlay" id="adminOverlay"><div class="modal">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <strong>Admin Panel</strong>
+      <div>
+        <button class="btn ghost" id="exportBtn">Export</button>
+        <button class="btn ghost" id="importBtn">Import</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none">
+        <button class="btn ghost" id="closeAdmin">Close</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+      <div class="card">
+        <strong>Add product</strong>
+        <label>Images (multiple)</label>
+        <input id="prodImages" type="file" accept="image/*" multiple>
+        <label>Title</label>
+        <input id="prodTitle" type="text" placeholder="Classic Bracelet">
+        <label>Price (INR)</label>
+        <input id="prodPrice" type="number" placeholder="250">
+        <label>Tag</label>
+        <select id="prodTag"><option value="">None</option><option value="new">New</option><option value="best">Best</option></select>
+        <label>Description</label>
+        <textarea id="prodDesc" rows="3"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" id="addProdBtn">Add</button>
+          <button class="btn ghost" id="resetProd">Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>Settings</strong>
+        <label>Hero images (multiple — will become hero carousel)</label>
+        <input id="heroInput" type="file" accept="image/*" multiple>
+        <label style="margin-top:8px">WhatsApp number (international, no +). Orders go here if server not set</label>
+        <input id="whatsInput" placeholder="e.g. 919876543210">
+        <label style="margin-top:8px">Contact text (shown near phone)</label>
+        <input id="contactInput" placeholder="e.g. +91 98765 43210">
+        <label style="margin-top:8px">Server endpoint (optional) to receive order JSON</label>
+        <input id="serverInput" placeholder="https://your-server.example.com/order">
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" id="saveSettings">Save</button>
+          <button class="btn ghost" id="resetSettings">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <strong>Existing products</strong>
+      <div id="adminList" style="margin-top:8px"></div>
+    </div>
+  </div></div>
+
+  <script>
+    // --- keys ---
+    const K_PRODUCTS = 'mlb_products_v1';
+    const K_WISHLIST = 'mlb_wishlist_v1';
+    const K_CART = 'mlb_cart_v1';
+    const K_SETTINGS = 'mlb_settings_v1';
+    const K_HERO = 'mlb_hero_v1';
+
+    // state
+    let products = JSON.parse(localStorage.getItem(K_PRODUCTS) || '[]');
+    let wishlist = JSON.parse(localStorage.getItem(K_WISHLIST) || '[]');
+    let cart = JSON.parse(localStorage.getItem(K_CART) || '[]');
+    let settings = JSON.parse(localStorage.getItem(K_SETTINGS) || '{}');
+    let heroImgs = JSON.parse(localStorage.getItem(K_HERO) || '[]');
+
+    // dom
+    const heroTrack = document.getElementById('heroTrack');
+    const featTrack = document.getElementById('featTrack');
+    const productsGrid = document.getElementById('productsGrid');
+    const showCount = document.getElementById('showCount');
+    const cartCount = document.getElementById('cartCount');
+    const wishCount = document.getElementById('wishCount');
+    const phoneText = document.getElementById('phoneText');
+
+    // overlays
+    const cartOverlay = document.getElementById('cartOverlay');
+    const wishOverlay = document.getElementById('wishOverlay');
+    const adminOverlay = document.getElementById('adminOverlay');
+
+    // admin inputs
+    const prodImages = document.getElementById('prodImages');
+    const prodTitle = document.getElementById('prodTitle');
+    const prodPrice = document.getElementById('prodPrice');
+    const prodTag = document.getElementById('prodTag');
+    const prodDesc = document.getElementById('prodDesc');
+    const addProdBtn = document.getElementById('addProdBtn');
+    const adminList = document.getElementById('adminList');
+    const heroInput = document.getElementById('heroInput');
+    const whatsInput = document.getElementById('whatsInput');
+    const contactInput = document.getElementById('contactInput');
+    const serverInput = document.getElementById('serverInput');
+
+    // initial render
+    function saveAll(){
+      localStorage.setItem(K_PRODUCTS, JSON.stringify(products));
+      localStorage.setItem(K_WISHLIST, JSON.stringify(wishlist));
+      localStorage.setItem(K_CART, JSON.stringify(cart));
+      localStorage.setItem(K_SETTINGS, JSON.stringify(settings));
+      localStorage.setItem(K_HERO, JSON.stringify(heroImgs));
+      updateCounts();
+    }
+    function updateCounts(){
+      cartCount.textContent = cart.reduce((s,i)=>s+i.qty,0) || 0;
+      wishCount.textContent = wishlist.length || 0;
+      showCount.textContent = products.length || 0;
+      phoneText.textContent = settings.contactText || (settings.whatsapp || 'Set number');
+    }
+
+    // helpers
+    const defaultHero = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#eef5ff"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#9aa3b2" font-size="28">Hero image</text></svg>');
+    function escapeHtml(s){ if(!s) return ''; return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function numberFmt(n){ return (n===undefined||n===null||n==='')?'-':Number(n).toLocaleString(); }
+    async function fileToDataUrl(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); }) }
+
+    // render hero
+    function renderHero(){
+      heroTrack.innerHTML = '';
+      const imgs = heroImgs.length ? heroImgs : [defaultHero];
+      imgs.forEach(src=>{
+        const slide = document.createElement('div'); slide.className='hero-slide';
+        slide.innerHTML = `<img src="${src}" alt="hero">`;
+        heroTrack.appendChild(slide);
+      });
+      heroIndex = 0; updateHeroPos();
+    }
+    let heroIndex = 0;
+    function updateHeroPos(){ heroTrack.style.transform = `translateX(-${heroIndex * 100}%)`; }
+
+    // featured
+    function renderFeatured(){
+      featTrack.innerHTML = '';
+      const featured = products.filter(p=>p.tag==='new' || p.tag==='best').slice(0,12);
+      if(!featured.length){
+        // show first N products as fallback
+        products.slice(0,6).forEach(p=>featured.push(p));
+      }
+      featured.forEach(p=>{
+        const el = document.createElement('div'); el.className='slide-card';
+        el.innerHTML = `<img src="${(p.images&&p.images[0])||defaultHero}" alt=""><div class="meta" style="padding:10px"><div style="font-weight:700">${escapeHtml(p.title)}</div><div class="small">₹ ${numberFmt(p.price)}</div></div>`;
+        featTrack.appendChild(el);
+      });
+      featIndex = 0; updateFeatPos();
+    }
+    let featIndex = 0;
+    function updateFeatPos(){ featTrack.style.transform = `translateX(-${featIndex * (260)}px)`; }
+
+    // render products grid
+    function renderProducts(filter='all'){
+      productsGrid.innerHTML = '';
+      let list = products.slice();
+      if(filter==='new') list = list.filter(p=>p.tag==='new');
+      if(filter==='best') list = list.filter(p=>p.tag==='best');
+      if(list.length===0) document.getElementById('noProducts').style.display = 'block'; else document.getElementById('noProducts').style.display = 'none';
+      list.forEach((p, idx)=>{
+        const card = document.createElement('div'); card.className='product';
+        const mainImg = (p.images && p.images[0]) || defaultHero;
+        card.innerHTML = `
+          <div class="product-media">
+            <img class="product-main" src="${mainImg}" alt="${escapeHtml(p.title)}">
+            <div class="thumbs" data-idx="${idx}">
+              ${(p.images||[]).map((t,i)=>`<img src="${t}" data-p="${idx}" data-i="${i}" ${i===0?'class="active"':''}>`).join('')}
+            </div>
+          </div>
+          <div class="product-meta">
+            ${p.tag?`<div class="tag">${p.tag==='new'?'New':p.tag==='best'?'Best':''}</div>`:''}
+            <h3>${escapeHtml(p.title)}</h3>
+            <div class="desc">${escapeHtml(p.desc||'')}</div>
+            <div class="price">₹ ${numberFmt(p.price)}</div>
+            <div class="p-actions">
+              <button class="btn" data-idx="${idx}" onclick="addToCart(${idx})">Add to cart</button>
+              <button class="btn ghost" onclick="toggleWish(${idx})">${wishlist.includes(p.id)?'Remove wishlist':'Add wishlist'}</button>
+              <button class="btn ghost" onclick="previewProduct(${idx})">Preview</button>
+            </div>
+          </div>
+        `;
+        productsGrid.appendChild(card);
+        // attach thumb click handler
+        const thumbWrap = card.querySelector('.thumbs');
+        if(thumbWrap){
+          thumbWrap.addEventListener('click', (e)=>{
+            const t = e.target;
+            if(t.tagName !== 'IMG') return;
+            const pidx = Number(t.dataset.p), iidx = Number(t.dataset.i);
+            const prodCard = productsGrid.children[pidx];
+            if(!prodCard) return;
+            prodCard.querySelector('.product-main').src = products[pidx].images[iidx];
+            // toggle active
+            prodCard.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('active'));
+            t.classList.add('active');
+          });
+        }
+      });
+      updateCounts();
+    }
+
+    function previewProduct(idx){
+      const p = products[idx];
+      if(!p) return alert('Product missing');
+      alert(p.title + '\n\n' + (p.desc||'') + '\n\nPrice: ₹' + p.price);
+    }
+
+    // cart / wishlist functions
+    function addToCart(idx){
+      const p = products[idx]; if(!p) return alert('Product missing');
+      const existing = cart.find(c=>c.id===p.id);
+      if(existing) existing.qty += 1; else cart.push({id:p.id, qty:1});
+      saveAll(); renderCart(); renderProducts(currentFilter);
+      alert('Added to cart');
+    }
+    function toggleWish(idx){
+      const p = products[idx]; if(!p) return;
+      if(wishlist.includes(p.id)) wishlist = wishlist.filter(id=>id!==p.id); else wishlist.push(p.id);
+      saveAll(); renderProducts(currentFilter);
+    }
+    function renderCart(){
+      const wrap = document.getElementById('cartItems'); wrap.innerHTML = '';
+      if(cart.length===0){ wrap.innerHTML = '<div class="small">Cart empty</div>'; document.getElementById('cartTotal').textContent=''; return; }
+      let total = 0;
+      cart.forEach(ci=>{
+        const p = products.find(x=>x.id===ci.id); if(!p) return;
+        const row = document.createElement('div');
+        row.style.display='flex'; row.style.alignItems='center'; row.style.justifyContent='space-between'; row.style.padding='8px 0'; row.style.borderBottom='1px solid #f1f1f1';
+        row.innerHTML = `<div style="display:flex;gap:8px;align-items:center">
+          <img src="${(p.images&&p.images[0])||defaultHero}" style="width:56px;height:44px;object-fit:cover;border-radius:6px">
+          <div><div style="font-weight:700">${escapeHtml(p.title)}</div><div class="small">₹${numberFmt(p.price)}</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input type="number" min="1" value="${ci.qty}" style="width:70px;padding:6px;border-radius:6px;border:1px solid #eee">
+          <div style="font-weight:700">₹${numberFmt(p.price * ci.qty)}</div>
+          <button class="btn ghost">Remove</button>
+        </div>`;
+        // qty change
+        const qtyInput = row.querySelector('input');
+        qtyInput.addEventListener('change',(e)=>{
+          const v = Math.max(1, parseInt(e.target.value)||1); ci.qty = v; saveAll(); renderCart(); renderProducts(currentFilter);
+        });
+        // remove
+        row.querySelector('button').addEventListener('click', ()=>{
+          cart = cart.filter(x=>x.id!==ci.id); saveAll(); renderCart(); renderProducts(currentFilter);
+        });
+        wrap.appendChild(row);
+        total += p.price * ci.qty;
+      });
+      document.getElementById('cartTotal').textContent = 'Total: ₹' + numberFmt(total);
+    }
+
+    function renderWish(){
+      const wrap = document.getElementById('wishItems'); wrap.innerHTML = '';
+      if(wishlist.length===0){ wrap.innerHTML = '<div class="small">Wishlist empty</div>'; return; }
+      wishlist.forEach(id=>{
+        const p = products.find(x=>x.id===id); if(!p) return;
+        const row = document.createElement('div');
+        row.style.display='flex'; row.style.alignItems='center'; row.style.justifyContent='space-between'; row.style.padding='8px 0'; row.style.borderBottom='1px solid #f1f1f1';
+        row.innerHTML = `<div style="display:flex;gap:8px;align-items:center">
+          <img src="${(p.images&&p.images[0])||defaultHero}" style="width:56px;height:44px;object-fit:cover;border-radius:6px">
+          <div><div style="font-weight:700">${escapeHtml(p.title)}</div><div class="small">₹${numberFmt(p.price)}</div></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" onclick="wishToCart(${p.id})">Add to cart</button>
+          <button class="btn ghost" onclick="removeWish(${p.id})">Remove</button>
+        </div>`;
+        wrap.appendChild(row);
+      });
+    }
+    function wishToCart(pid){
+      const p = products.find(x=>x.id===pid); if(!p) return;
+      const ex = cart.find(c=>c.id===p.id); if(ex) ex.qty+=1; else cart.push({id:p.id, qty:1});
+      wishlist = wishlist.filter(id=>id!==p.id);
+      saveAll(); renderCart(); renderProducts(currentFilter); renderWish();
+      alert('Moved to cart');
+    }
+    function removeWish(pid){ wishlist = wishlist.filter(id=>id!==pid); saveAll(); renderWish(); renderProducts(currentFilter); }
+
+    // admin functions
+    addProdBtn.addEventListener('click', async ()=>{
+      const title = prodTitle.value.trim(); const price = Number(prodPrice.value||0);
+      if(!title) return alert('Enter title'); if(!price) return alert('Enter price');
+      const files = Array.from(prodImages.files || []);
+      let imgs = [];
+      if(files.length) imgs = await Promise.all(files.slice(0,8).map(f=>fileToDataUrl(f)));
+      const p = { id: Date.now(), title, price, desc: prodDesc.value.trim(), tag: prodTag.value, images: imgs };
+      products.unshift(p);
+      prodTitle.value=''; prodPrice.value=''; prodDesc.value=''; prodTag.value=''; prodImages.value='';
+      saveAll(); renderProducts(currentFilter); renderAdminList(); renderFeatured();
+      alert('Product added');
+    });
+
+    function renderAdminList(){
+      adminList.innerHTML = '';
+      if(products.length===0) { adminList.innerHTML = '<div class="small">No products</div>'; return; }
+      products.forEach((p,i)=>{
+        const row = document.createElement('div'); row.style.display='flex';row.style.alignItems='center';row.style.justifyContent='space-between';row.style.padding='8px 0';row.style.borderBottom='1px solid #f1f1f1';
+        row.innerHTML = `<div style="display:flex;gap:8px;align-items:center">
+          <img src="${(p.images&&p.images[0])||defaultHero}" style="width:56px;height:44px;object-fit:cover;border-radius:6px">
+          <div><div style="font-weight:700">${escapeHtml(p.title)}</div><div class="small">₹${numberFmt(p.price)}</div></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost" onclick="editProd(${i})">Edit</button>
+          <button class="btn" onclick="deleteProd(${i})">Delete</button>
+        </div>`;
+        adminList.appendChild(row);
+      });
+    }
+    window.editProd = function(i){
+      const p = products[i]; const t = prompt('Edit title', p.title); if(t===null) return; p.title = t.trim()||p.title;
+      const pr = prompt('Price', p.price); if(pr!==null && pr!=='') p.price = Number(pr)||p.price;
+      const d = prompt('Description', p.desc||''); if(d!==null) p.desc = d;
+      const tag = prompt('Tag (new/best/empty)', p.tag||''); p.tag = tag||'';
+      products[i]=p; saveAll(); renderProducts(currentFilter); renderAdminList(); renderFeatured();
+    };
+    window.deleteProd = function(i){ if(!confirm('Delete product?')) return; products.splice(i,1); saveAll(); renderProducts(currentFilter); renderAdminList(); renderFeatured(); };
+
+    // hero upload
+    heroInput.addEventListener('change', async (e)=>{
+      const files = Array.from(e.target.files || []);
+      if(!files.length) return;
+      const newImgs = await Promise.all(files.slice(0,12).map(f=>fileToDataUrl(f)));
+      heroImgs = newImgs.concat(heroImgs);
+      localStorage.setItem(K_HERO, JSON.stringify(heroImgs));
+      heroInput.value='';
+      renderHero();
+    });
+
+    // export / import
+    document.getElementById('exportBtn').addEventListener('click', ()=>{
+      const payload = {products,wishlist,cart,settings,hero:heroImgs};
+      const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='mlb_export.json'; a.click(); URL.revokeObjectURL(url);
+    });
+    document.getElementById('importBtn').addEventListener('click', ()=> document.getElementById('importFile').click());
+    document.getElementById('importFile').addEventListener('change', async (e)=>{
+      const f = e.target.files[0]; if(!f) return;
+      try{
+        const txt = await f.text(); const d = JSON.parse(txt);
+        if(d.products) products = d.products.concat(products);
+        if(d.wishlist) wishlist = Array.from(new Set((d.wishlist||[]).concat(wishlist)));
+        if(d.cart) cart = (d.cart||[]).concat(cart);
+        if(d.settings) settings = Object.assign({}, settings, d.settings);
+        if(d.hero) heroImgs = (d.hero||[]).concat(heroImgs);
+        saveAll(); renderProducts(currentFilter); renderAdminList(); renderFeatured(); renderHero(); renderCart(); renderWish();
+        alert('Import complete');
+      }catch(err){ alert('Import failed: '+err.message) } e.target.value='';
+    });
+
+    // settings save/reset
+    document.getElementById('saveSettings').addEventListener('click', ()=>{
+      settings.whatsapp = (whatsInput.value||'').replace(/\D/g,'');
+      settings.contactText = (contactInput.value||'').trim();
+      settings.server = (serverInput.value||'').trim();
+      saveAll(); updateCounts(); alert('Settings saved');
+    });
+    document.getElementById('resetSettings').addEventListener('click', ()=>{ if(!confirm('Reset settings?')) return; settings={}; saveAll(); updateCounts(); alert('Reset') });
+
+    // overlay controls
+    document.getElementById('openCart').addEventListener('click', ()=>{ cartOverlay.classList.add('show'); renderCart(); });
+    document.getElementById('closeCart').addEventListener('click', ()=> cartOverlay.classList.remove('show'));
+    document.getElementById('clearCart').addEventListener('click', ()=> { if(confirm('Clear cart?')){ cart=[]; saveAll(); renderCart(); } });
+
+    document.getElementById('openWishlist').addEventListener('click', ()=> { wishOverlay.classList.add('show'); renderWish(); });
+    document.getElementById('closeWish').addEventListener('click', ()=> wishOverlay.classList.remove('show'));
+    document.getElementById('clearWish').addEventListener('click', ()=> { if(confirm('Clear wishlist?')){ wishlist=[]; saveAll(); renderWish(); } });
+
+    document.getElementById('openAdmin').addEventListener('click', ()=> {
+      adminOverlay.classList.add('show'); renderAdminList();
+      whatsInput.value = settings.whatsapp||''; contactInput.value = settings.contactText||''; serverInput.value = settings.server||'';
+    });
+    document.getElementById('closeAdmin').addEventListener('click', ()=> adminOverlay.classList.remove('show'));
+
+    // phone button behavior
+    document.getElementById('phoneBtn').addEventListener('click', ()=>{
+      if(settings.whatsapp) window.open(`https://wa.me/${settings.whatsapp}`,'_blank');
+      else { const v = prompt('Enter WhatsApp number (with country code):','91'); if(!v) return; settings.whatsapp = v.replace(/\D/g,''); whatsInput.value = settings.whatsapp; saveAll(); updateCounts(); alert('Saved'); }
+    });
+
+    // checkout: try server POST, else open wa.me
+    document.getElementById('checkoutBtn').addEventListener('click', async ()=>{
+      if(cart.length===0) return alert('Cart empty');
+      const buyer = prompt('Buyer name (required):'); if(!buyer) return alert('Name required');
+      const phone = prompt('Buyer phone (optional):','');
+      const useCOD = confirm('OK = Cash on Delivery, Cancel = Online/Prepaid');
+      const payment = useCOD ? 'Cash on Delivery' : 'Online/Prepaid';
+      let total = 0;
+      const items = cart.map(ci=>{ const p=products.find(x=>x.id===ci.id); if(!p) return null; const line={id:p.id,title:p.title,unitPrice:p.price,qty:ci.qty,subTotal:p.price * ci.qty}; total += line.subTotal; return line }).filter(Boolean);
+      const order = { shop:'My Loving Bracelets', total, items, buyer:{name:buyer,phone:phone||''}, payment, timestamp: new Date().toISOString() };
+
+      // try server
+      if(settings.server){
+        try{
+          const resp = await fetch(settings.server, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(order) });
+          if(!resp.ok) throw new Error('Server returned ' + resp.status);
+          alert('Order sent to server');
+          cart = []; saveAll(); renderCart(); renderProducts(currentFilter);
+          cartOverlay.classList.remove('show');
+          return;
+        }catch(err){
+          alert('Server send failed: ' + err.message + '\nFalling back to WhatsApp');
+        }
+      }
+
+      // fallback wa.me
+      const lines = [];
+      lines.push('New order from My Loving Bracelets');
+      lines.push('');
+      items.forEach(it => lines.push(`${it.title} — ₹${it.unitPrice} x ${it.qty} = ₹${it.subTotal}`));
+      lines.push('');
+      lines.push('Total: ₹' + total);
+      lines.push('Buyer: ' + buyer);
+      if(phone) lines.push('Contact: ' + phone);
+      lines.push('Payment: ' + payment);
+      lines.push('');
+      lines.push('Please confirm the order.');
+
+      let wa = settings.whatsapp || '';
+      if(!wa) wa = prompt('Enter WhatsApp number to receive notification (with country code):','91');
+      if(!wa) return alert('WhatsApp number required');
+      wa = wa.replace(/\D/g,'');
+      const message = encodeURIComponent(lines.join('\n'));
+      window.open(`https://wa.me/${wa}?text=${message}`,'_blank');
+      // do NOT clear cart automatically (owner may want to confirm)
+    });
+
+    // nav filtering
+    let currentFilter = 'all';
+    document.querySelectorAll('.nav-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter || 'all';
+        renderProducts(currentFilter);
+      });
+    });
+
+    // hero controls
+    document.getElementById('heroNext').addEventListener('click', ()=> { heroIndex = (heroIndex+1) % Math.max(1,heroImgs.length||1); updateHeroPos(); });
+    document.getElementById('heroPrev').addEventListener('click', ()=> { heroIndex = (heroIndex-1 + Math.max(1,heroImgs.length||1)) % Math.max(1,heroImgs.length||1); updateHeroPos(); });
+
+    // featured controls
+    document.getElementById('featNext').addEventListener('click', ()=> { featIndex = Math.min(featIndex+1, Math.max(0, featTrack.children.length - Math.floor((document.querySelector('.h-track').offsetWidth||780)/260))); updateFeatPos(); });
+    document.getElementById('featPrev').addEventListener('click', ()=> { featIndex = Math.max(0, featIndex-1); updateFeatPos(); });
+
+    // shopNow scroll
+    document.getElementById('shopNow').addEventListener('click', ()=> window.scrollTo({top: document.querySelector('.section.card')?.offsetTop || 600, behavior:'smooth'}));
+
+    // init render helpers
+    function renderAll(){
+      // hero images from localStorage
+      const storedHero = JSON.parse(localStorage.getItem(K_HERO)||'[]'); if(storedHero && storedHero.length) heroImgs = storedHero;
+      renderHero();
+      renderFeatured();
+      renderProducts(currentFilter);
+      renderAdminList();
+      renderCart();
+      renderWish();
+      updateCounts();
+    }
+
+    function renderAdminList(){
+      adminList.innerHTML = '';
+      if(!products.length){ adminList.innerHTML = '<div class="small">No products</div>'; return; }
+      products.forEach((p,i)=>{
+        const row = document.createElement('div'); row.style.display='flex';row.style.alignItems='center';row.style.justifyContent='space-between';row.style.padding='8px 0';row.style.borderBottom='1px solid #f1f1f1';
+        row.innerHTML = `<div style="display:flex;gap:8px;align-items:center">
+          <img src="${(p.images&&p.images[0])||defaultHero}" style="width:56px;height:44px;object-fit:cover;border-radius:6px">
+          <div><div style="font-weight:700">${escapeHtml(p.title)}</div><div class="small">₹${numberFmt(p.price)}</div></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost" onclick="editProd(${i})">Edit</button>
+          <button class="btn" onclick="deleteProd(${i})">Delete</button>
+        </div>`;
+        adminList.appendChild(row);
+      });
+    }
+
+    // small initial demo data (only if empty) - you can remove
+    (function seedDemo(){
+      if(products.length) return;
+      products = [
+        { id: 101, title: 'Classic Silver Bracelet', price: 499, desc:'Handcrafted silver-tone bracelet', tag:'best', images: [ defaultHero, defaultHero ] },
+        { id: 102, title: 'Kashmiri Thread Bracelet', price: 299, desc:'Colorful handmade bracelet', tag:'new', images: [ defaultHero ] },
+        { id: 103, title: 'Elegant Pearl Bracelet', price: 799, desc:'Premium look with faux pearls', tag:'best', images: [ defaultHero ] },
+      ];
+      saveAll();
+    })();
+
+    // initial run
+    renderAll();
+
+    // save before unload
+    window.addEventListener('beforeunload', ()=> saveAll());
+
+    // expose some debug on window
+    window._mlb = { products, wishlist, cart, settings, renderAll };
+  </script>
+</body>
+</html>
